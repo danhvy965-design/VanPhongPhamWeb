@@ -1,0 +1,64 @@
+﻿@model VanPhongPhamWeb.Models.Order
+
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-7">
+            <h4 class="fw-bold mb-4">THÔNG TIN GIAO HÀNG</h4>
+            
+            @* Chú ý: Cần có asp-controller="Cart" để chắc chắn *@
+            <form asp-action="Checkout" asp-controller="Cart" method="post">
+                <div class="mb-3">
+                    <label class="fw-bold">Họ và tên</label>
+                    <input asp-for="CustomerName" class="form-control" placeholder="Nguyễn Văn A" />
+                    <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold">Số điện thoại</label>
+                    <input asp-for="Phone" class="form-control" placeholder="090..." />
+                    <span asp-validation-for="Phone" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold">Địa chỉ nhận hàng</label>
+                    <textarea asp-for="Address" class="form-control" rows="3" placeholder="Số nhà, tên đường, quận/huyện..."></textarea>
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold shadow-sm">
+                    XÁC NHẬN ĐẶT HÀNG
+                </button>
+                
+                <div class="mt-3">
+                    <a href="/Cart" class="text-decoration-none text-muted small">← Quay lại giỏ hàng</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm bg-light p-4">
+                <h5 class="fw-bold text-uppercase">Tóm tắt đơn hàng</h5>
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Sản phẩm:</span>
+                    <span class="fw-bold text-success">Đã có trong giỏ</span>
+                </div>
+                <p class="text-muted small">Cảm ơn bạn đã tin tưởng VPP Hà Nội. Vui lòng kiểm tra kỹ thông tin trước khi đặt hàng để chúng tôi phục vụ tốt nhất.</p>
+                <div class="alert alert-info py-2 small">
+                    🚚 Miễn phí vận chuyển cho đơn hàng từ 1.000.000đ
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* BƯỚC QUAN TRỌNG NHẤT: Thêm Script để Form chạy được *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

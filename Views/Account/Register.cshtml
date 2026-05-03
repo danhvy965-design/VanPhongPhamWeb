@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Đăng ký thành viên - FAHASA";
+}
+
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0 p-4 p-md-5" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 15px;">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold" style="color: #6f4e37; letter-spacing: 1px;">TẠO TÀI KHOẢN MỚI</h2>
+                <p class="text-muted small">Gia nhập cộng đồng tri thức FAHASA ngay hôm nay</p>
+                <hr style="width: 50px; border: 2px solid #b48e1d; margin: 10px auto;">
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger border-0 mb-3 shadow-sm">
+                    <i class="fas fa-exclamation-circle me-2"></i> @ViewBag.Error
+                </div>
+            }
+
+            <form asp-controller="Account" asp-action="Register" method="post">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label fw-bold small" style="color: #4a3320;">HỌ VÀ TÊN</label>
+                        <input type="text" class="form-control" name="FullName" placeholder="Nguyễn Văn A" required
+                               style="background-color: #fcf8f3; border: 1px solid #dcd0c0;">
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label fw-bold small" style="color: #4a3320;">ĐỊA CHỈ EMAIL</label>
+                        <input type="email" class="form-control" name="Email" placeholder="example@gmail.com" required
+                               style="background-color: #fcf8f3; border: 1px solid #dcd0c0;">
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label fw-bold small" style="color: #4a3320;">TÊN ĐĂNG NHẬP</label>
+                        <input type="text" class="form-control" name="Username" placeholder="Nhập tên tài khoản..." required
+                               style="background-color: #fcf8f3; border: 1px solid #dcd0c0;">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold small" style="color: #4a3320;">MẬT KHẨU</label>
+                        <input type="password" class="form-control" name="Password" placeholder="********" required
+                               style="background-color: #fcf8f3; border: 1px solid #dcd0c0;">
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold small" style="color: #4a3320;">XÁC NHẬN</label>
+                        <input type="password" class="form-control" name="ConfirmPassword" placeholder="********" required
+                               style="background-color: #fcf8f3; border: 1px solid #dcd0c0;">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn w-100 fw-bold py-3 shadow-sm transition-hover"
+                        style="background-color: #b48e1d; color: white; border: none; border-radius: 8px;">
+                    ĐĂNG KÝ THÀNH VIÊN
+                </button>
+            </form>
+
+            <div class="mt-4 text-center">
+                <span class="text-muted small">Bạn đã có tài khoản? </span>
+                <a asp-action="Login" class="text-decoration-none fw-bold" style="color: #c90000;">Đăng nhập ngay</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-hover {
+        transition: all 0.3s ease;
+    }
+    .transition-hover:hover {
+        background-color: #8c6239 !important;
+        transform: translateY(-2px);
+    }
+    .form-control:focus {
+        border-color: #b48e1d !important;
+        box-shadow: 0 0 0 0.2rem rgba(180, 142, 29, 0.25) !important;
+        background-color: #fff !important;
+    }
+</style>

@@ -1,0 +1,106 @@
+﻿@model VanPhongPhamWeb.Models.Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<div class="container mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-main-green">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.ProductName</li>
+        </ol>
+    </nav>
+
+    <div class="row mt-4 bg-white p-4 rounded shadow-sm">
+        <div class="col-md-6 mb-4 text-center border-end">
+            <div class="product-image-container">
+                <img src="@(string.IsNullOrEmpty(Model.ImageURL) ? "https://via.placeholder.com/500x500/f8f9fa/333333?text=No+Image" : Model.ImageURL)"
+                     class="img-fluid rounded"
+                     alt="@Model.ProductName"
+                     style="max-height: 450px; object-fit: contain;">
+            </div>
+        </div>
+
+        <div class="col-md-6 ps-md-5">
+            <h2 class="fw-bold text-dark">@Model.ProductName</h2>
+            <div class="mb-3">
+                <span class="text-muted">Mã sản phẩm: <strong>#@Model.ProductID</strong></span>
+                <span class="ms-3 @(Model.StockQuantity > 0 ? "text-success" : "text-danger") fw-bold">
+                    @(Model.StockQuantity > 0 ? "● Còn hàng" : "○ Hết hàng")
+                </span>
+            </div>
+            
+            <hr />
+            
+            <div class="price-section my-4">
+                <h3 class="text-danger fw-bold display-6">@Model.Price.ToString("N0") ₫</h3>
+                <small class="text-muted">(Giá đã bao gồm VAT)</small>
+            </div>
+            
+            <div class="description-section mt-4">
+                <h5 class="fw-bold border-start border-4 border-success ps-2">Mô tả sản phẩm:</h5>
+                <p class="text-secondary mt-2" style="line-height: 1.8; text-align: justify;">
+                    @(string.IsNullOrEmpty(Model.Description) ? "Thông tin chi tiết về sản phẩm này đang được cập nhật. Vui lòng liên hệ hotline để biết thêm chi tiết." : Model.Description)
+                </p>
+            </div>
+
+            <div class="action-section mt-5">
+                <div class="d-flex gap-3">
+                    @* Ô nhập số lượng *@
+                    <div class="quantity-wrapper">
+                        <label class="small d-block text-muted mb-1">Số lượng:</label>
+                        <input type="number" id="quantityInput" value="1" min="1" max="@Model.StockQuantity" class="form-control text-center" style="width: 80px; height: 50px;">
+                    </div>
+                    
+                    @* Nút Thêm vào giỏ hàng - Sử dụng class btn-vpp đã định nghĩa ở Layout *@
+                    <a href="/Cart/AddToCart/@Model.ProductID"
+                           class="btn btn-lg btn-vpp flex-grow-1 d-flex align-items-center justify-content-center shadow-sm">
+                        <span class="me-2">🛒</span> THÊM VÀO GIỎ HÀNG
+                    </a>
+                </div>
+                
+                <div class="mt-4 border-top pt-3">
+                    <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted small hover-green">
+                        ← Tiếp tục mua sắm sản phẩm khác
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* CSS bổ trợ cho trang Details */
+    .text-main-green {
+        color: #8bc34a;
+    }
+    
+    .hover-green:hover {
+        color: #8bc34a !important;
+        text-decoration: underline !important;
+    }
+
+    .product-image-container {
+        padding: 20px;
+        transition: transform 0.3s ease;
+    }
+
+        .product-image-container:hover {
+            transform: scale(1.02);
+        }
+
+    /* Đảm bảo nút bấm đồng bộ với Layout */
+    .btn-vpp {
+        background-color: #8bc34a;
+        color: white;
+        font-weight: bold;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-vpp:hover {
+            background-color: #7cb342;
+            color: white;
+            box-shadow: 0 4px 12px rgba(139, 195, 74, 0.3);
+        }
+</style>

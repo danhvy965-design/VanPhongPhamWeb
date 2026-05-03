@@ -1,0 +1,113 @@
+﻿@model List<VanPhongPhamWeb.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div class="container mt-5" style="min-height: 400px;">
+    <h2 class="fw-bold mb-4 text-uppercase" style="color: #333;">🛒 Giỏ hàng của bạn</h2>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Sản phẩm</th>
+                            <th class="text-center">Giá</th>
+                            <th class="text-center" style="width: 150px;">Số lượng</th>
+                            <th class="text-center">Tổng</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@item.ImageURL" class="rounded border" width="70" height="70" style="object-fit: cover;" onerror="this.src='https://via.placeholder.com/70?text=No+Image'">
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@item.ProductName</div>
+                                    <small class="text-muted">Mã SP: #@item.ProductID</small>
+                                </td>
+                                <td class="text-center">@item.Price.ToString("N0") ₫</td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center align-items-center gap-2">
+                                        @* NÚT GIẢM SỐ LƯỢNG: Đã sửa dùng ProductID *@
+                                        <a asp-controller="Cart" 
+                                           asp-action="UpdateQuantity" 
+                                           asp-route-id="@item.ProductID" 
+                                           asp-route-quantity="@(item.Quantity - 1)" 
+                                           class="btn btn-sm btn-outline-secondary px-2">-</a>
+                                        
+                                        <span class="fw-bold px-2">@item.Quantity</span>
+                                        
+                                        @* NÚT TĂNG SỐ LƯỢNG: Đã sửa dùng ProductID *@
+                                        <a asp-controller="Cart" 
+                                           asp-action="UpdateQuantity" 
+                                           asp-route-id="@item.ProductID" 
+                                           asp-route-quantity="@(item.Quantity + 1)" 
+                                           class="btn btn-sm btn-outline-secondary px-2">+</a>
+                                    </div>
+                                </td>
+                                <td class="text-center fw-bold text-success">
+                                    @((item.Price * item.Quantity).ToString("N0")) ₫
+                                </td>
+                                <td class="text-end">
+                                    @* NÚT XÓA: Đã sửa dùng asp-route-id cho ProductID *@
+                                    <a asp-controller="Cart" 
+                                       asp-action="RemoveFromCart" 
+                                       asp-route-id="@item.ProductID"
+                                       class="btn btn-outline-danger btn-sm" 
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')">
+                                        🗑 Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <hr>
+
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary fw-bold">
+                            ← Tiếp tục mua sắm
+                        </a>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <h4 class="mb-3">
+                            Thành tiền:
+                            <span class="text-danger fw-bold">@Model.Sum(x => x.Price * x.Quantity).ToString("N0") ₫</span>
+                        </h4>
+                        
+                        <a asp-controller="Cart" asp-action="Checkout" class="btn btn-warning btn-lg fw-bold px-5 text-white shadow">
+                            THANH TOÁN NGAY
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5 shadow-sm bg-white rounded border">
+            <img src="https://cdn-icons-png.flaticon.com/512/11329/11329060.png" width="120" class="mb-3" style="opacity: 0.3;">
+            <p class="fs-4 text-muted">Giỏ hàng của bạn đang trống!</p>
+            <p class="text-muted mb-4">Hãy chọn cho mình những món đồ văn phòng phẩm ưng ý nhé.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-lg text-white px-5 fw-bold" style="background-color: #8bc34a; border-radius: 30px;">
+                QUAY LẠI MUA SẮM
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+    .text-success { color: #8bc34a !important; }
+    .btn-warning { background-color: #ff9800; border: none; }
+    .btn-warning:hover { background-color: #e68a00; }
+</style>

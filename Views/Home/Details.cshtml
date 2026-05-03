@@ -1,0 +1,43 @@
+﻿@model VanPhongPhamWeb.Models.Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<div class="container mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Trang chủ</a></li>
+            <li class="breadcrumb-item active">@Model.ProductName</li>
+        </ol>
+    </nav>
+
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <img src="@(string.IsNullOrEmpty(Model.ImageURL) ? "https://via.placeholder.com/500" : Model.ImageURL)"
+                     class="img-fluid rounded p-4" alt="@Model.ProductName">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="fw-bold">@Model.ProductName</h2>
+            <hr />
+            <h3 class="text-danger fw-bold">@Model.Price.ToString("N0") ₫</h3>
+            
+            <div class="mt-4">
+                <h5>Mô tả sản phẩm:</h5>
+                <p class="text-muted">@(string.IsNullOrEmpty(Model.Description) ? "Đang cập nhật nội dung cho sản phẩm này..." : Model.Description)</p>
+            </div>
+
+            <div class="mt-4">
+                <p><strong>Tình trạng:</strong> @(Model.StockQuantity > 0 ? "Còn hàng" : "Hết hàng")</p>
+                <div class="d-flex gap-3 mt-3">
+                    <input type="number" value="1" min="1" class="form-control" style="width: 80px;">
+                    <button class="btn btn-lg text-white flex-grow-1 fw-bold" style="background-color: #8bc34a;">
+                        🛒 THÊM VÀO GIỎ HÀNG
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
